@@ -98,27 +98,37 @@ def solve_cp(payload: dict) -> dict:
                 model.Add(bo == 0)
             best_overlap[k] = bo
 
-    # --- Couverture par poste / semaine ------------------------------------
-    below_min = {}   # (poste, w) -> IntVar (personnes sous le minimum)
-    off_count = {}   # (poste, w) -> LinearExpr
-    max_off = {}     # (poste, w) -> int (plafond dur de départs)
+    # --- Couverture par poste / semaine (en HEURES) ------------------------
+    # La couverture est exprimée en heures : chaque employé "pèse" ses heures
+    # de contrat. CP-SAT étant entier, on met tout à l'échelle du quart d'heure
+    # (×4) pour garder l'exactitude (ex : 36,75 h -> 147).
+    SCALE = 4
+    def h_int(v):
+        return int(round((float(v) if v is not None else 0.0) * SCALE))
+    for e in emps:
+        e["_h"] = max(0, h_int(e.get("heures")))
+
+    below_min = {}   # (poste, w) -> IntVar (heures sous le minimum, ×SCALE)
+    off_count = {}   # (poste, w) -> LinearExpr (heures absentes, ×SCALE)
+    max_off = {}     # (poste, w) -> int (plafond dur d'heures absentes, ×SCALE)
     for p in postes:
-        total_p = sum(1 for e in emps if e["poste"] == p)
+        total_p = sum(e["_h"] for e in emps if e["poste"] == p)   # heures totales du poste
         pmin = minimums.get(p, {})
         for w in semaines:
-            offs = [x[(e["cpKey"], w)] for e in emps
+            # heures absentes = somme des heures des employés en congé cette semaine
+            offs = [(e["_h"], x[(e["cpKey"], w)]) for e in emps
                     if e["poste"] == p and (e["cpKey"], w) in x]
-            oc = sum(offs) if offs else 0
+            oc = sum(h * var for h, var in offs) if offs else 0
             seuil = pmin.get(str(w)) or {}
-            mn = int(seuil.get("min") or 0)
-            mg = int(seuil.get("marge") or 0)
-            normal_slack = max(0, total_p - mn)   # départs possibles sans entamer le minimum
-            plafond = normal_slack + mg           # + marge de déficit tolérée
+            mn = h_int(seuil.get("min"))
+            mg = h_int(seuil.get("marge"))
+            normal_slack = max(0, total_p - mn)   # heures qui peuvent partir sans entamer le minimum
+            plafond = normal_slack + mg           # + marge de déficit tolérée (en heures)
             off_count[(p, w)] = oc
             max_off[(p, w)] = plafond
             if offs:
                 model.Add(oc <= plafond)          # CONTRAINTE DURE
-            bm = model.NewIntVar(0, total_p, f"below_{p}_{w}")
+            bm = model.NewIntVar(0, max(0, total_p), f"below_{p}_{w}")
             if offs:
                 model.Add(bm >= oc - normal_slack)
             else:

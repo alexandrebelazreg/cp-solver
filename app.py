@@ -38,6 +38,7 @@ class Employe(BaseModel):
     nom: str
     poste: str
     nb_semaines: int = 0
+    heures: float = 0.0  # heures de contrat/sem (pèsent dans la couverture)
     voeu1: list[int] = Field(default_factory=list)
     voeu2: list[int] = Field(default_factory=list)
     voeu3: list[int] = Field(default_factory=list)
@@ -47,8 +48,8 @@ class Employe(BaseModel):
 
 
 class SeuilSemaine(BaseModel):
-    min: int = 0
-    marge: int = 0
+    min: float = 0.0    # heures minimales présentes
+    marge: float = 0.0  # heures de déficit tolérées
 
 
 class SolveRequest(BaseModel):

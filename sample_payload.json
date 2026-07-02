@@ -2,13 +2,13 @@
   "semaines": [30, 31, 32, 33, 34, 35],
   "postes": ["caisse", "accueil"],
   "employes": [
-    {"cpKey": "caisse-1", "nom": "Maria", "poste": "caisse", "nb_semaines": 2, "voeu1": [30, 31], "voeu2": [34, 35], "voeu3": [], "priority": 1, "anciennete": "2012-03-01", "historique": 3},
-    {"cpKey": "caisse-2", "nom": "Valérie", "poste": "caisse", "nb_semaines": 2, "voeu1": [30, 31], "voeu2": [32, 33], "voeu3": [], "priority": 0, "anciennete": "2018-09-01", "historique": 1},
-    {"cpKey": "caisse-3", "nom": "Hélène", "poste": "caisse", "nb_semaines": 2, "voeu1": [32, 33], "voeu2": [34, 35], "voeu3": [], "priority": 0, "anciennete": "2016-01-01", "historique": 0},
-    {"cpKey": "accueil-12", "nom": "Marine", "poste": "accueil", "nb_semaines": 2, "voeu1": [30, 31], "voeu2": [32, 33], "voeu3": [], "priority": 0, "anciennete": "2014-05-01", "historique": 2}
+    {"cpKey": "caisse-1", "nom": "Maria", "poste": "caisse", "nb_semaines": 2, "heures": 35, "voeu1": [30, 31], "voeu2": [34, 35], "voeu3": [], "priority": 1, "anciennete": "2012-03-01", "historique": 3},
+    {"cpKey": "caisse-2", "nom": "Valérie", "poste": "caisse", "nb_semaines": 2, "heures": 35, "voeu1": [30, 31], "voeu2": [32, 33], "voeu3": [], "priority": 0, "anciennete": "2018-09-01", "historique": 1},
+    {"cpKey": "caisse-3", "nom": "Hélène", "poste": "caisse", "nb_semaines": 2, "heures": 30, "voeu1": [32, 33], "voeu2": [34, 35], "voeu3": [], "priority": 0, "anciennete": "2016-01-01", "historique": 0},
+    {"cpKey": "accueil-12", "nom": "Marine", "poste": "accueil", "nb_semaines": 2, "heures": 36.75, "voeu1": [30, 31], "voeu2": [32, 33], "voeu3": [], "priority": 0, "anciennete": "2014-05-01", "historique": 2}
   ],
   "minimums": {
-    "caisse": {"30": {"min": 2, "marge": 0}, "31": {"min": 2, "marge": 0}, "32": {"min": 2, "marge": 1}, "33": {"min": 2, "marge": 1}, "34": {"min": 1, "marge": 1}, "35": {"min": 1, "marge": 1}},
-    "accueil": {"30": {"min": 0, "marge": 1}, "31": {"min": 0, "marge": 1}, "32": {"min": 0, "marge": 1}, "33": {"min": 0, "marge": 1}, "34": {"min": 0, "marge": 1}, "35": {"min": 0, "marge": 1}}
+    "caisse": {"30": {"min": 65, "marge": 0}, "31": {"min": 65, "marge": 0}, "32": {"min": 60, "marge": 5}, "33": {"min": 60, "marge": 5}, "34": {"min": 30, "marge": 10}, "35": {"min": 30, "marge": 10}},
+    "accueil": {"30": {"min": 0, "marge": 40}, "31": {"min": 0, "marge": 40}, "32": {"min": 0, "marge": 40}, "33": {"min": 0, "marge": 40}, "34": {"min": 0, "marge": 40}, "35": {"min": 0, "marge": 40}}
   }
 }
